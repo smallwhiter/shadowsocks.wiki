@@ -5,16 +5,21 @@
     
         apt-get install python-pip python-m2crypto supervisor
 
-2. 配置
+2. 配置  
 
-        vim /etc/supervisor/conf.d/shadowsocks.conf
-        [program:shadowsocks]
-        command=ssserver -c /etc/shadowsocks.json
-        autostart=true
-        autorestart=true
-        user=root
-        log_stderr=true
-        logfile=/var/log/shadowsocks.log
+```
+vim /etc/supervisor/conf.d/shadowsocks.conf
+```  
+添加  
+```
+[program:shadowsocks]
+command=ssserver -c /etc/shadowsocks.json
+autostart=true
+autorestart=true
+user=root
+log_stderr=true
+logfile=/var/log/shadowsocks.log
+```  
 
 如果端口 > 1024，把上面的 user=root 改成 user=nobody。
 
